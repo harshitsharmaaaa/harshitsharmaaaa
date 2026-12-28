@@ -18,6 +18,9 @@ jobs:
           token: ${{ secrets.METRICS_TOKEN }}
           user: harshitsharmaaaa
           filename: metrics.svg
-          base: header, activity
+          base: header
           base_indepth: yes
+          plugin_followup: yes
+          plugin_followup_sections: user
           config_timezone: Asia/Kolkata
+          plugins_errors_fatal: yes
