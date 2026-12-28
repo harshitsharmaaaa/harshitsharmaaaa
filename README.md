@@ -6,10 +6,6 @@ Software engineer building backend systems, developer tools, and AI-powered prod
 
 ---
 
-### Activity
+### GitHub contributions
 
-![GitHub activity graph](https://github-readme-activity-graph.vercel.app/graph?username=harshitsharmaaaa&theme=github-compact&hide_border=true)
-
-### Contributions
-
-![Commits, pull requests, and reviews](./metrics.svg)
+![GitHub contributions: commits, pull requests and reviews](./metrics.svg)
