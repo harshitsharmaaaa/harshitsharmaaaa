@@ -8,21 +8,37 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: metrics
+  cancel-in-progress: false
+
 jobs:
   metrics:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 5
     steps:
-      - name: Generate contribution metrics
-        uses: lowlighter/metrics@latest
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
-          token: ${{ secrets.METRICS_TOKEN }}
-          user: harshitsharmaaaa
-          filename: metrics.svg
-          base: ""
-          plugin_followup: yes
-          plugin_followup_sections: user
-          plugin_followup_archived: no
-          plugin_followup_indepth: no
-          config_timezone: Asia/Kolkata
-          plugins_errors_fatal: yes
+          node-version: "22"
+
+      - name: Generate contribution metrics
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_USERNAME: ${{ github.repository_owner }}
+        run: node scripts/generate-metrics.mjs
+
+      - name: Commit metrics.svg if changed
+        run: |
+          if git diff --quiet -- metrics.svg; then
+            echo "metrics.svg unchanged; nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add metrics.svg
+          git commit -m "chore: update contribution metrics"
+          git push
